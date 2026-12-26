@@ -28,8 +28,9 @@ Before you go to bed, write "use my tokens" in the chat where you work on the pr
 1. **Works in a separate copy.** It opens a new folder and branch next to your project. Your original folder and your unsaved changes stay as they are.
 2. **Sets goals it can measure,** such as passing tests or startup time, and writes down the starting values.
 3. **Works in small, checked steps.** Each task gets a finish line, is run and tested, and is undone if it does not work.
-4. **Watches your limit.** If the reset is more than a day away, it uses at most a quarter of what is left. If extra paid usage is on, it stops at 95%.
-5. **Leaves `NIGHT_REPORT.md`:** what changed, before and after, how to try it, what did not work. You answer "merge" or "delete".
+4. **Puts a small team together, where subagents are available.** Claude coordinates and starts only the roles your project needs that night, such as a developer, a bug fixer, a tester or a security reviewer. Each one has its own job, its own files and its own folder. Nobody checks their own work, and Claude tests every result before it goes in. A team uses your limit faster and gets more done in the same night. If you don't want one, add "no subagents".
+5. **Watches your limit.** If the reset is more than a day away, it uses at most a quarter of what is left. If extra paid usage is on, it stops at 95%, or at 90% with a team.
+6. **Leaves `NIGHT_REPORT.md`:** what changed, before and after, how to try it, what did not work. You answer "merge" or "delete".
 
 ## What it never does while you sleep
 
@@ -46,8 +47,8 @@ These are instructions that Claude follows, not a technical lock. Keep your norm
 ## What was tested
 
 - **Used in practice:** the author has used the original Turkish version overnight on several projects.
-- **This English version, tested on Linux with small sample projects:** opening the copy with Git, without Git, and in a Git folder without commits; unsaved changes and `.env` left alone; undo, backup, merge and delete.
-- **Not tested yet in this English version:** a full night, the scheduled messages, reading the usage page, and Windows or macOS.
+- **This English version, tested on Linux with small sample projects:** opening the copy with Git, without Git, and in a Git folder without commits; unsaved changes and `.env` left alone; undo, backup, merge and delete. For the team: a separate folder for each agent, merging good work, and turning back work that fails the tests or conflicts.
+- **Not tested yet in this English version:** a full night, a real team of subagents, the scheduled messages, reading the usage page, and Windows or macOS.
 
 Not affiliated with Anthropic. Claude is a trademark of Anthropic.
 

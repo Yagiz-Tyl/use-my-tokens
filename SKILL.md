@@ -14,7 +14,7 @@ Always write in the user's language, including the report and its headings.
 
 ## 1. Preparation
 
-The user is about to fall asleep, so finish this section quickly. Try the first operations that may ask for permission (file access, the test command, scheduling) at the very start, so that any problem shows up while they are still awake. If the working environment does not open at all, say why and schedule a retry in 15 minutes; start counting time only once the work has really begun.
+The user is about to fall asleep, so finish this section quickly. Try the first operations that may ask for permission (file access, the test command, scheduling, starting a subagent) at the very start, so that any problem shows up while they are still awake. If the working environment does not open at all, say why and schedule a retry in 15 minutes; start counting time only once the work has really begun.
 
 1. **Read the message.** The user may have written only "use my tokens" or "night shift", and that is enough. Work out the project, the end time and the priority yourself:
    - No project named: the one in this chat, otherwise the one worked on most recently. If there is no project you can reach, do not go into some other folder; say which project you need right away, while the user is awake, and stop.
@@ -108,6 +108,66 @@ Split the work into pieces of 30-60 minutes. If a big task is left half done, ke
 
 **If you are stuck:** After 3 different failed attempts at the same problem, write down what you tried, undo the change and move on to another task.
 
+### Work as a team
+
+If you have a tool that starts subagents (in Claude Code it is called Agent or Task), put together a small team. The user's request to use their tokens is also their permission for this, so do not ask, unless they said they do not want it. Without such a tool, work alone as described above.
+
+You are the coordinator. You pick the team, hand out the work, check it, bring it together and write the report. Pick the roles after you know the project and its goals, and only those with concrete work tonight:
+
+| Role | Its job |
+|---|---|
+| Developer | Builds one feature from the task list |
+| Bug fixer | Reproduces a bug, fixes its cause and adds a test for it |
+| Tester | Uses the project like a real user, tries wrong input and writes missing tests |
+| Designer | Makes one screen or flow clearer and checks it on small and large screens |
+| Writer | Fixes texts in the product, the README and the setup steps |
+| Security reviewer | Looks for exposed keys, unchecked input and unnecessary permissions |
+| Release preparer | Gets the version notes, the build and the checklist ready, and publishes nothing |
+
+This is a pool, not a fixed cast. If the project needs another role, such as a researcher, a data or a performance specialist, make one.
+
+**Rules for the team**
+- **No role without a job.** Every agent has a named role and one clear task tied to a goal of the night. If you cannot write its finish line in one sentence, do not start it. A small task is quicker to do yourself.
+- **No two agents share a job or a file.** Write down which files belong to whom. Tasks that need the same files, database changes and package updates go one after another.
+- **Nobody checks their own work.** The tester or the reviewer looks at work that someone else wrote. A reviewer changes nothing; what it finds becomes a task.
+- **Finished means next or closed.** An agent that is done gets the next real task in its role, or it is closed.
+- **Start with 2 agents,** and go up to 4 at the same time if merging goes smoothly. If you cannot see the percentages, stay at 2.
+
+**The brief:** An agent does not know this chat or these rules. Write in its brief: its role, its task and the goal behind it, the finish line, the folder it works in, the files that are its own, how to run the tests, and what to report back (what changed, how it was checked, what is unsure). Copy the list "Do not do these while the user sleeps" from section 4 into it, and add: work only in your folder and your files, commit there in small steps, do not push, do not touch the night report, start no agents of your own, use your own port if you run a server.
+
+**A folder for each agent that writes** (`TASK` is a short name such as `login-fix`; an agent that only reads needs none):
+
+```bash
+git -C "$COPY" worktree add -q -b "$BRANCH-$TASK" "$COPY-$TASK" "$BRANCH"
+```
+
+Commit your own work first, because the new folder starts from the last commit. Ignored files do not come along; the rules under "Missing files" apply here too.
+
+**Bringing the work in:** An agent's "it works" is not proof. One branch at a time, read the change, merge it without committing and run all the tests yourself:
+
+```bash
+git -C "$COPY" diff "$BRANCH...$BRANCH-$TASK"
+git -C "$COPY" merge --no-ff --no-commit "$BRANCH-$TASK"
+```
+
+- **Good:** `git -C "$COPY" commit -q -m "Merge $TASK"`
+- **Tests fail or there is a conflict:** `git -C "$COPY" merge --abort`. Send it back to the agent with what went wrong, or drop it and write why in the report.
+
+Then remove the folder and the branch, for dropped work with `-D` in place of `-d`:
+
+```bash
+git -C "$COPY" worktree remove "$COPY-$TASK" && git -C "$COPY" branch -d "$BRANCH-$TASK"
+```
+
+If the folder cannot be removed, the agent left something uncommitted there. Look at it before you decide.
+
+**The limits stay the same, but a team reaches them sooner:**
+- Read the percentages before and after each round and note what a round costs. Start the next one only if it fits before your stopping point.
+- Once the 5-hour limit has passed 70%, start no new agent; finish and merge what is running.
+- With paid usage credits turned on, stop at 90% instead of 95%.
+- Start no agent in the last hour. At closing none may still be running and no agent folder may be left (`git -C "$COPY" worktree list`).
+- Before you start an agent, write its role, task and branch in the report. If the limit cuts the night off, look at those branches first when you continue.
+
 ## 3. When the list is empty
 
 Do not stop. Look at the project again through different eyes, one after another, and make a new list:
@@ -174,6 +234,12 @@ Keep the upper part short enough to read with the morning coffee (1 page at most
 ## Decisions I made for you
 - Decision: why. To undo it: commit.
 
+## The team
+| Role | Job | Result |
+|---|---|---|
+
+Leave this heading out if you worked alone.
+
 ## Waiting for your approval
 - What, why, one-step instruction
 
@@ -191,6 +257,7 @@ If you like it, write "merge"; if you don't, write "delete", and I will do it. T
 - Usage readings (time, weekly %, 5-hour %) and the stopping point:
 - Starting measurements:
 - Task list:
+- Running agents (role, task, files, branch):
 - Tried and dropped, and why:
 - Next task:
 ```
