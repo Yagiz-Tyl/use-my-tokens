@@ -51,3 +51,5 @@ Required Notice: Copyright 2026 Yağız Tüylü (https://github.com/Yagiz-Tyl)
 **Commercial use needs the author's permission.** Contact [Yağız Tüylü](https://github.com/Yagiz-Tyl) first.
 
 Not affiliated with Anthropic. Claude is a trademark of Anthropic.
+
+Contact: yagizztuylu@gmail.com
